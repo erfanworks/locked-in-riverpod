@@ -88,7 +88,8 @@ final routerProvider = Provider<GoRouter>((ref) {
         if (!isOnboardingCompleted) return RoutePaths.onboarding;
         if (!isAuthenticated) return RoutePaths.login;
         if (!isPermissionIntroDone) return RoutePaths.permissionIntro;
-        if (!authState.isSubscribed) return RoutePaths.subscription;
+        // Subscription check bypassed for App Store initial release
+        // if (!authState.isSubscribed) return RoutePaths.subscription;
         return RoutePaths.home;
       }
 
@@ -108,7 +109,8 @@ final routerProvider = Provider<GoRouter>((ref) {
         return isPermissionIntro ? null : RoutePaths.permissionIntro;
       }
 
-      // 4. Handle Subscription Requirement
+      // 4. Handle Subscription Requirement (Bypassed for App Store initial release)
+      /*
       if (isAuthenticated && !authState.isSubscribed) {
         // Allow user verify screen if that's where they are coming from
         if (state.matchedLocation == RoutePaths.userVerify) return null;
@@ -117,12 +119,11 @@ final routerProvider = Provider<GoRouter>((ref) {
             ? null
             : RoutePaths.subscription;
       }
+      */
 
       // 5. Handle Authenticated users trying to access Auth/Onboarding routes
       if (isAuthenticated && (isAuthRoute || isOnboarding || isPermissionIntro)) {
-        return authState.isSubscribed
-            ? RoutePaths.home
-            : RoutePaths.subscription;
+        return RoutePaths.home;
       }
       return null;
     },

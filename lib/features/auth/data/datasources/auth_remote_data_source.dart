@@ -21,6 +21,7 @@ abstract class AuthRemoteDataSource {
     String confirmPassword,
   );
   Future<String> verifyForgotPasswordOtp(String email, String oneTimeCode);
+  Future<void> deleteAccount(String password);
 }
 
 @LazySingleton(as: AuthRemoteDataSource)
@@ -165,5 +166,24 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
       throw Exception('Verification failed. Please try again.');
     }
     return resetCode;
+  }
+
+  @override
+  Future<void> deleteAccount(String password) async {
+    final response = await ApiService.delete(
+      ApiEndpoints.deleteAccount,
+      body: {'password': password},
+    );
+
+    if (!response.isSuccess) {
+      final errorMsgs = response.data['errorMessages'];
+      if (errorMsgs is List && errorMsgs.isNotEmpty) {
+        final firstMsg = errorMsgs[0]['message'];
+        if (firstMsg != null && firstMsg.toString().isNotEmpty) {
+          throw Exception(firstMsg.toString());
+        }
+      }
+      throw Exception(response.message);
+    }
   }
 }

@@ -149,4 +149,16 @@ class AuthRepositoryImpl implements AuthRepository {
       return Left(ServerFailure(_cleanError(e)));
     }
   }
+
+  @override
+  Future<Either<Failure, void>> deleteAccount(String password) async {
+    try {
+      await _remoteDataSource.deleteAccount(password);
+      await _storageService.delete('token');
+      LocalStorage.token = null;
+      return const Right(null);
+    } catch (e) {
+      return Left(ServerFailure(_cleanError(e)));
+    }
+  }
 }

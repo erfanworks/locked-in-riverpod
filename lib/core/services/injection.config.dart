@@ -19,6 +19,8 @@ import '../../features/auth/data/repositories/auth_repository_impl.dart'
 import '../../features/auth/domain/repositories/auth_repository.dart' as _i787;
 import '../../features/auth/domain/usecases/change_password_usecase.dart'
     as _i788;
+import '../../features/auth/domain/usecases/delete_account_usecase.dart'
+    as _i789;
 import '../../features/auth/domain/usecases/login_usecase.dart' as _i188;
 import '../../features/auth/domain/usecases/register_usecase.dart' as _i941;
 import '../../features/auth/domain/usecases/resend_otp_usecase.dart' as _i613;
@@ -114,6 +116,8 @@ extension GetItInjectableX on _i174.GetIt {
         () => _i188.LoginUseCase(gh<_i787.AuthRepository>()));
     gh.factory<_i788.ChangePasswordUseCase>(
         () => _i788.ChangePasswordUseCase(gh<_i787.AuthRepository>()));
+    gh.factory<_i789.DeleteAccountUseCase>(
+        () => _i789.DeleteAccountUseCase(gh<_i787.AuthRepository>()));
     gh.factory<_i30.VerifyEmailUseCase>(
         () => _i30.VerifyEmailUseCase(gh<_i787.AuthRepository>()));
     gh.lazySingleton<_i373.GetNotificationsUseCase>(() =>

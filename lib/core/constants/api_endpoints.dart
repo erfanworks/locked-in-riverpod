@@ -8,6 +8,7 @@ class ApiEndpoints {
   static const String profile = '/user/profile';
   static const String changePassword = '/auth/change-password';
   static const String resetPassword = '/auth/reset-password';
+  static const String deleteAccount = '/user/delete-account';
   static const String plan = '/plan';
   static const String disclaimer = '/disclaimer';
   static const String subscriptionStripe = '/subscription/stripe';

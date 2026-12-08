@@ -31,4 +31,5 @@ abstract class AuthRepository {
     String email,
     String oneTimeCode,
   );
+  Future<Either<Failure, void>> deleteAccount(String password);
 }

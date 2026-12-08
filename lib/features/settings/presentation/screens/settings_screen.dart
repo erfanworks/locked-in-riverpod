@@ -4,7 +4,10 @@ import 'package:go_router/go_router.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:locked_in/core/router/route_names.dart';
 import 'package:locked_in/core/theme/app_colors.dart';
+import 'package:locked_in/core/utils/snackbar_utils.dart';
 import 'package:locked_in/features/auth/presentation/providers/auth_provider.dart';
+import 'package:locked_in/features/home/presentation/providers/home_notifier.dart';
+import 'package:locked_in/features/settings/presentation/providers/delete_account_provider.dart';
 import 'package:locked_in/features/settings/presentation/providers/notification_settings_provider.dart';
 import 'package:locked_in/shared/widgets/common_text.dart';
 
@@ -19,6 +22,9 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
   @override
   Widget build(BuildContext context) {
     final notificationSettings = ref.watch(notificationSettingsProvider);
+    final homeState = ref.watch(homeProvider);
+    final hasActiveLocks = homeState.activeLocks.isNotEmpty;
+
     return Scaffold(
       backgroundColor: const Color(0xFFF9F9F9),
       body: SingleChildScrollView(
@@ -50,6 +56,8 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
               title: 'Change Password',
               onTap: () => context.pushNamed(RouteNames.changePassword),
             ),
+            // Subscription options hidden for initial App Store submission
+            /*
             _buildSettingTile(
               title: 'Subscription',
               onTap: () => context.pushNamed(RouteNames.subscription),
@@ -58,6 +66,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
               title: 'Subscription History',
               onTap: () => context.pushNamed(RouteNames.subscriptionHistory),
             ),
+            */
 
             SizedBox(height: 16.h),
 
@@ -97,7 +106,22 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
 
             SizedBox(height: 16.h),
 
-            // Logout
+            // Account Actions (Delete Account & Logout)
+            _buildSettingTile(
+              title: 'Delete Account',
+              textColor: const Color(0xFFFF564B),
+              isDisabled: hasActiveLocks,
+              onTap: () {
+                if (hasActiveLocks) {
+                  AppSnackBar.showError(
+                    context,
+                    'Account deletion is unavailable while a lock is active. Please try again after your lock duration ends.',
+                  );
+                } else {
+                  _showDeleteAccountDialog(context);
+                }
+              },
+            ),
             _buildSettingTile(
               title: 'Log Out',
               textColor: const Color(0xFFFF564B),
@@ -109,6 +133,192 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           ],
         ),
       ),
+    );
+  }
+
+  void _showDeleteAccountDialog(BuildContext context) {
+    final passwordController = TextEditingController();
+    bool isObscured = true;
+
+    showDialog(
+      context: context,
+      builder: (BuildContext dialogContext) {
+        return Consumer(
+          builder: (context, ref, child) {
+            final deleteState = ref.watch(deleteAccountProvider);
+            final isLoading = deleteState.status == DeleteAccountStatus.loading;
+
+            return Dialog(
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(20.r),
+              ),
+              backgroundColor: Colors.white,
+              surfaceTintColor: Colors.transparent,
+              child: Padding(
+                padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 32.h),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const CommonText(
+                      'Delete Account',
+                      fontSize: 18,
+                      fontWeight: FontWeight.w600,
+                      color: Color(0xFFFF564B),
+                    ),
+                    SizedBox(height: 16.h),
+                    const CommonText(
+                      'Are you sure you want to delete your account? This action is permanent and cannot be undone.',
+                      fontSize: 14,
+                      fontWeight: FontWeight.w400,
+                      color: Color(0xFF676E79),
+                      textAlign: TextAlign.center,
+                      height: 1.5,
+                    ),
+                    SizedBox(height: 20.h),
+                    StatefulBuilder(
+                      builder: (context, setDialogState) {
+                        return TextField(
+                          controller: passwordController,
+                          obscureText: isObscured,
+                          decoration: InputDecoration(
+                            labelText: 'Current Password',
+                            hintText: 'Enter password to confirm',
+                            prefixIcon: const Icon(Icons.lock_outline, size: 20),
+                            suffixIcon: IconButton(
+                              icon: Icon(
+                                isObscured
+                                    ? Icons.visibility_off_outlined
+                                    : Icons.visibility_outlined,
+                                size: 20,
+                              ),
+                              onPressed: () {
+                                setDialogState(() {
+                                  isObscured = !isObscured;
+                                });
+                              },
+                            ),
+                            border: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(12.r),
+                              borderSide: const BorderSide(color: Color(0xFFE5E7EB)),
+                            ),
+                            enabledBorder: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(12.r),
+                              borderSide: const BorderSide(color: Color(0xFFE5E7EB)),
+                            ),
+                            focusedBorder: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(12.r),
+                              borderSide: const BorderSide(color: Color(0xFFFF564B)),
+                            ),
+                            contentPadding: EdgeInsets.symmetric(
+                              horizontal: 16.w,
+                              vertical: 14.h,
+                            ),
+                          ),
+                        );
+                      },
+                    ),
+                    SizedBox(height: 28.h),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: OutlinedButton(
+                            onPressed: isLoading
+                                ? null
+                                : () => Navigator.pop(dialogContext),
+                            style: OutlinedButton.styleFrom(
+                              padding: EdgeInsets.symmetric(vertical: 14.h),
+                              side: BorderSide(
+                                  color: Colors.grey.withOpacity(0.5)),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(8.r),
+                              ),
+                            ),
+                            child: const CommonText(
+                              'Cancel',
+                              fontSize: 15,
+                              fontWeight: FontWeight.w500,
+                              color: Color(0xFF6B7280),
+                            ),
+                          ),
+                        ),
+                        SizedBox(width: 12.w),
+                        Expanded(
+                          child: ElevatedButton(
+                            onPressed: isLoading
+                                ? null
+                                : () async {
+                                    final password =
+                                        passwordController.text.trim();
+                                    if (password.isEmpty) {
+                                      AppSnackBar.showError(
+                                        context,
+                                        'Please enter your password',
+                                      );
+                                      return;
+                                    }
+
+                                    final success = await ref
+                                        .read(deleteAccountProvider.notifier)
+                                        .deleteAccount(password);
+
+                                    if (context.mounted) {
+                                      if (success) {
+                                        Navigator.pop(dialogContext);
+                                        await ref
+                                            .read(authProvider.notifier)
+                                            .logout();
+                                        if (context.mounted) {
+                                          AppSnackBar.showSuccess(
+                                            context,
+                                            'Account deleted successfully',
+                                          );
+                                          context.goNamed(RouteNames.login);
+                                        }
+                                      } else {
+                                        final err = ref
+                                            .read(deleteAccountProvider)
+                                            .errorMessage;
+                                        AppSnackBar.showError(
+                                          context,
+                                          err ?? 'Failed to delete account',
+                                        );
+                                      }
+                                    }
+                                  },
+                            style: ElevatedButton.styleFrom(
+                              padding: EdgeInsets.symmetric(vertical: 14.h),
+                              backgroundColor: const Color(0xFFFF564B),
+                              elevation: 0,
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(8.r),
+                              ),
+                            ),
+                            child: isLoading
+                                ? SizedBox(
+                                    height: 20.h,
+                                    width: 20.h,
+                                    child: const CircularProgressIndicator(
+                                      color: Colors.white,
+                                      strokeWidth: 2,
+                                    ),
+                                  )
+                                : const CommonText(
+                                    'Delete',
+                                    fontSize: 15,
+                                    fontWeight: FontWeight.w500,
+                                    color: Colors.white,
+                                  ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            );
+          },
+        );
+      },
     );
   }
 
@@ -217,6 +427,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     required String title,
     required VoidCallback onTap,
     Color? textColor,
+    bool isDisabled = false,
   }) {
     return GestureDetector(
       onTap: onTap,
@@ -237,12 +448,25 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                 fontWeight: textColor != null
                     ? FontWeight.w500
                     : FontWeight.w400,
-                color: textColor ?? AppColors.textSecondary,
+                color: isDisabled
+                    ? (textColor ?? AppColors.textSecondary).withOpacity(0.4)
+                    : (textColor ?? AppColors.textSecondary),
               ),
             ),
+            if (isDisabled)
+              Padding(
+                padding: EdgeInsets.only(right: 6.w),
+                child: Icon(
+                  Icons.lock_outline,
+                  color: const Color(0xFF9CA3AF),
+                  size: 18.sp,
+                ),
+              ),
             Icon(
               Icons.chevron_right,
-              color: textColor ?? const Color(0xFF9CA3AF),
+              color: isDisabled
+                  ? const Color(0xFFD1D5DB)
+                  : (textColor ?? const Color(0xFF9CA3AF)),
               size: 20.sp,
             ),
           ],
