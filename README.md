@@ -15,12 +15,25 @@
 
 Locked In helps users take control of their focus by blocking distracting apps during focus sessions. It is built with a modern, maintainable Flutter architecture — Riverpod for state management, go_router for navigation, dependency injection with get_it/injectable, and code generation with freezed — and goes beyond the Dart layer with native iOS Screen Time shielding.
 
+## Screenshots
+
+<p align="center">
+  <img src="docs/screenshots/app-store-ss-1.jpg" width="16%" alt="Locked In — Smart Accountability for Modern Focus" />
+  <img src="docs/screenshots/app-store-ss-2.jpg" width="16%" alt="Locked In — Effortless Control Over Screen Time" />
+  <img src="docs/screenshots/app-store-ss-3.jpg" width="16%" alt="Locked In — Complete Customization of Your Blocklist" />
+  <img src="docs/screenshots/app-store-ss-4.jpg" width="16%" alt="Locked In — Trusted Contacts accountability" />
+  <img src="docs/screenshots/app-store-ss-5.jpg" width="16%" alt="Locked In — Focus Shield locked app screen" />
+  <img src="docs/screenshots/app-store-ss-6.jpg" width="16%" alt="Locked In — Emergency Unlock request" />
+</p>
+
 ## Key Features
 
-- **App blocking & focus sessions** — lock distracting apps and stay in a focused flow
-- **Native iOS Screen Time integration** — ShieldConfig and ShieldMonitor extensions for system-level app shielding
+- **App blocking & focus sessions** — lock distracting apps, track today's locked time, and watch screen time drop day over day
+- **Custom blocklist** — pick exactly which apps to restrict (social, entertainment, communication, …)
+- **Native iOS Screen Time integration** — ShieldConfig and ShieldMonitor extensions for system-level app shielding, with a strict focus-shield screen and unlock countdown
+- **Trusted contacts & accountability** — manage accountability partners who keep you honest
+- **Emergency unlock requests** — request temporary access from a trusted contact with a reason (urgent call, important work task, personal emergency)
 - **Stripe payments** — subscription/payment flows for premium focus features
-- **Accountability & emergency flows** — accountability-partner support and emergency unlock paths
 - **Smart notifications** — Firebase Cloud Messaging plus timezone-aware scheduled local notifications
 - **Offline-first data** — Hive local storage with secure storage for sensitive values
 - **Robust networking** — Dio with typed error handling (fpdart), environment config, and structured logging
