@@ -1,6 +1,6 @@
-# Locked In: App Blocker & Focus App
+# Locked In: App Blocker and Focus App
 
-**An app blocker and focus app for iOS & Android — built with Flutter and Riverpod, with native iOS Screen Time shielding, Stripe payments, and Firebase.**
+**An app blocker and focus app for iOS and Android. I built it with Flutter and Riverpod. It has native iOS Screen Time shielding, Stripe payments, and Firebase.**
 
 <p>
   <img src="https://img.shields.io/badge/Flutter-02569B?style=for-the-badge&logo=flutter&logoColor=white" alt="Flutter" />
@@ -13,30 +13,30 @@
 
 ## Overview
 
-Locked In helps users take control of their focus by blocking distracting apps during focus sessions. It is built with a modern, maintainable Flutter architecture — Riverpod for state management, go_router for navigation, dependency injection with get_it/injectable, and code generation with freezed — and goes beyond the Dart layer with native iOS Screen Time shielding.
+Locked In is my own project. It helps you block distracting apps while you focus. I built it with Riverpod for state management, go_router for navigation, get_it and injectable for dependency injection, and freezed for models. The iOS side uses native Screen Time shielding, so blocked apps stay blocked at the system level.
 
 ## Screenshots
 
 <p align="center">
-  <img src="docs/screenshots/app-store-ss-1.jpg" width="16%" alt="Locked In — Smart Accountability for Modern Focus" />
-  <img src="docs/screenshots/app-store-ss-2.jpg" width="16%" alt="Locked In — Effortless Control Over Screen Time" />
-  <img src="docs/screenshots/app-store-ss-3.jpg" width="16%" alt="Locked In — Complete Customization of Your Blocklist" />
-  <img src="docs/screenshots/app-store-ss-4.jpg" width="16%" alt="Locked In — Trusted Contacts accountability" />
-  <img src="docs/screenshots/app-store-ss-5.jpg" width="16%" alt="Locked In — Focus Shield locked app screen" />
-  <img src="docs/screenshots/app-store-ss-6.jpg" width="16%" alt="Locked In — Emergency Unlock request" />
+  <img src="docs/screenshots/app-store-ss-1.jpg" width="16%" alt="Locked In - Smart Accountability for Modern Focus" />
+  <img src="docs/screenshots/app-store-ss-2.jpg" width="16%" alt="Locked In - Effortless Control Over Screen Time" />
+  <img src="docs/screenshots/app-store-ss-3.jpg" width="16%" alt="Locked In - Complete Customization of Your Blocklist" />
+  <img src="docs/screenshots/app-store-ss-4.jpg" width="16%" alt="Locked In - Trusted Contacts accountability" />
+  <img src="docs/screenshots/app-store-ss-5.jpg" width="16%" alt="Locked In - Focus Shield locked app screen" />
+  <img src="docs/screenshots/app-store-ss-6.jpg" width="16%" alt="Locked In - Emergency Unlock request" />
 </p>
 
 ## Key Features
 
-- **App blocking & focus sessions** — lock distracting apps, track today's locked time, and watch screen time drop day over day
-- **Custom blocklist** — pick exactly which apps to restrict (social, entertainment, communication, …)
-- **Native iOS Screen Time integration** — ShieldConfig and ShieldMonitor extensions for system-level app shielding, with a strict focus-shield screen and unlock countdown
-- **Trusted contacts & accountability** — manage accountability partners who keep you honest
-- **Emergency unlock requests** — request temporary access from a trusted contact with a reason (urgent call, important work task, personal emergency)
-- **Stripe payments** — subscription/payment flows for premium focus features
-- **Smart notifications** — Firebase Cloud Messaging plus timezone-aware scheduled local notifications
-- **Offline-first data** — Hive local storage with secure storage for sensitive values
-- **Robust networking** — Dio with typed error handling (fpdart), environment config, and structured logging
+- **App blocking and focus sessions** - lock distracting apps, track today's locked time, and watch screen time drop day by day
+- **Custom blocklist** - pick exactly which apps to restrict (social, entertainment, communication, …)
+- **Native iOS Screen Time integration** - ShieldConfig and ShieldMonitor extensions for system-level app shielding, with a strict focus-shield screen and unlock countdown
+- **Trusted contacts and accountability** - manage accountability partners who keep you honest
+- **Emergency unlock requests** - request temporary access from a trusted contact with a reason (urgent call, important work task, personal emergency)
+- **Stripe payments** - subscription and payment flows for premium focus features
+- **Smart notifications** - Firebase Cloud Messaging plus timezone-aware scheduled local notifications
+- **Offline-first data** - Hive local storage with secure storage for sensitive values
+- **Networking** - Dio with typed error handling (fpdart), environment config, and structured logging
 
 ## Tech Stack
 
@@ -46,7 +46,7 @@ Locked In helps users take control of their focus by blocking distracting apps d
 | State management | Riverpod (`flutter_riverpod`) |
 | Navigation | go_router |
 | Dependency injection | get_it + injectable (code-generated) |
-| Models & codegen | freezed, json_serializable, build_runner |
+| Models and codegen | freezed, json_serializable, build_runner |
 | Networking | Dio, pretty_dio_logger |
 | Local storage | Hive, flutter_secure_storage, SharedPreferences |
 | Backend services | Firebase Core, Firebase Cloud Messaging |
@@ -59,14 +59,14 @@ Locked In helps users take control of their focus by blocking distracting apps d
 ```
 lib/
   core/       Infrastructure: networking, storage, DI setup, utilities
-  features/   Feature modules, each with its own presentation & logic layers
+  features/   Feature modules, each with its own presentation and logic layers
   shared/     Shared widgets, models, and helpers used across features
 ios/
   ShieldConfig/     Screen Time shield configuration extension
   ShieldMonitor/    Screen Time monitoring extension
 ```
 
-The codebase follows a feature-first structure with dependency injection and code generation, keeping business logic testable and UI code declarative.
+I split the code by feature. Each feature keeps its own UI and logic. Dependency injection and code generation keep the code testable and the UI simple to read.
 
 ## Getting Started
 
@@ -91,14 +91,14 @@ flutter run
 
 ### Platform notes
 
-- iOS Screen Time shielding requires the Family Controls entitlement and a real device.
-- Copy `.env.example` to `.env` (if present) and fill in your own keys before running — never commit real secrets.
+- iOS Screen Time shielding needs the Family Controls entitlement and a real device.
+- Copy `.env.example` to `.env` (if present) and fill in your own keys before running. Never commit real secrets.
 
 ## License
 
-This project is licensed under the MIT License — see [LICENSE](LICENSE) for details.
+This project is licensed under the MIT License - see [LICENSE](LICENSE) for details.
 
 ## Developer
 
-Built by [Md. Erfan Hasnat](https://github.com/erfanworks) — Flutter Developer specializing in native-heavy iOS/Android apps.
+I built this app. I'm [Md. Erfan Hasnat](https://github.com/erfanworks), a Flutter developer. I focus on apps that need native iOS and Android work.
 Portfolio: https://shawon-flutter.vercel.app · LinkedIn: https://www.linkedin.com/in/erfan-hasnat-shawon-6471b238a
